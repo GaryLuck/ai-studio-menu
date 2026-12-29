@@ -1,0 +1,240 @@
+import type {PlannerState, Recipe} from '../types/mealPlanner';
+import {addDaysIso, getMondayIso} from '../utils/mealPlanner';
+
+export const RECIPE_IMAGE_PRESETS = [
+  {
+    label: 'Lemon Chicken',
+    url: '/src/assets/images/recipe_lemon_chicken_1798573495995.jpg',
+  },
+  {
+    label: 'Salmon Bowl',
+    url: '/src/assets/images/recipe_salmon_bowls_1798573495783.jpg',
+  },
+  {
+    label: 'Shakshuka',
+    url: '/src/assets/images/recipe_shakshuka_1798573497418.jpg',
+  },
+  {
+    label: 'Overnight Oats',
+    url: '/src/assets/images/recipe_overnight_oats_1798573497826.jpg',
+  },
+  {
+    label: 'Quinoa Bowl',
+    url: '/src/assets/images/recipe_mediterranean_bowl_1798573497215.jpg',
+  },
+  {
+    label: 'Tuscan Pasta',
+    url: '/src/assets/images/recipe_garlic_pasta_1798573495942.jpg',
+  },
+];
+
+export const SEED_RECIPES: Recipe[] = [
+  {
+    id: 'rec-lemon-chicken',
+    title: 'Lemon Herb Chicken & Asparagus',
+    description:
+      'Sheet-pan chicken thighs marinated in lemon zest, fresh thyme, and garlic alongside crispy baby potatoes and charred asparagus.',
+    mealType: 'dinner',
+    baseServings: 4,
+    prepMinutes: 15,
+    cookMinutes: 30,
+    imageUrl: '/src/assets/images/recipe_lemon_chicken_1798573495995.jpg',
+    isFavorite: true,
+    createdAt: '2026-12-20',
+    ingredients: [
+      {id: 'lc-1', amount: 1.5, unit: 'lb', name: 'chicken thighs', category: 'Proteins & Seafood'},
+      {id: 'lc-2', amount: 1, unit: 'bunch', name: 'asparagus', category: 'Produce'},
+      {id: 'lc-3', amount: 1, unit: 'lb', name: 'baby potatoes', category: 'Produce'},
+      {id: 'lc-4', amount: 2, unit: 'tbsp', name: 'olive oil', category: 'Pantry & Grains'},
+      {id: 'lc-5', amount: 2, unit: 'piece', name: 'lemon', category: 'Produce'},
+      {id: 'lc-6', amount: 4, unit: 'clove', name: 'garlic', category: 'Produce'},
+      {id: 'lc-7', amount: 4, unit: 'sprig', name: 'fresh thyme', category: 'Herbs & Spices'},
+      {id: 'lc-8', amount: 1, unit: 'tsp', name: 'kosher salt', category: 'Herbs & Spices'},
+    ],
+    instructions: [
+      'Preheat the oven to 425°F (220°C) and line a wide rimmed baking sheet with parchment.',
+      'Halve the baby potatoes and toss with half the olive oil, minced garlic, and salt. Roast for 12 minutes.',
+      'Pat chicken thighs dry, coat with remaining olive oil, lemon zest, and thyme sprigs, and arrange beside the potatoes.',
+      'Roast 18 minutes more, adding trimmed asparagus and halved lemons during the final 10 minutes until golden.',
+      'Squeeze warm roasted lemon over the pan and rest 5 minutes before portioning for the week.',
+    ],
+  },
+  {
+    id: 'rec-salmon-bowl',
+    title: 'Teriyaki Glazed Salmon Bowls',
+    description:
+      'Seared salmon glazed with ginger-soy reduction over jasmine rice, crisp cucumber ribbons, shelled edamame, and ripe avocado.',
+    mealType: 'dinner',
+    baseServings: 2,
+    prepMinutes: 15,
+    cookMinutes: 15,
+    imageUrl: '/src/assets/images/recipe_salmon_bowls_1798573495783.jpg',
+    isFavorite: true,
+    createdAt: '2026-12-21',
+    ingredients: [
+      {id: 'sb-1', amount: 12, unit: 'oz', name: 'salmon fillets', category: 'Proteins & Seafood'},
+      {id: 'sb-2', amount: 1, unit: 'cup', name: 'jasmine rice', category: 'Pantry & Grains'},
+      {id: 'sb-3', amount: 1, unit: 'piece', name: 'avocado', category: 'Produce'},
+      {id: 'sb-4', amount: 1, unit: 'cup', name: 'shelled edamame', category: 'Produce'},
+      {id: 'sb-5', amount: 0.5, unit: 'piece', name: 'cucumber', category: 'Produce'},
+      {id: 'sb-6', amount: 3, unit: 'tbsp', name: 'soy sauce', category: 'Pantry & Grains'},
+      {id: 'sb-7', amount: 1, unit: 'tbsp', name: 'honey', category: 'Pantry & Grains'},
+      {id: 'sb-8', amount: 1, unit: 'tbsp', name: 'sesame seeds', category: 'Herbs & Spices'},
+    ],
+    instructions: [
+      'Rinse jasmine rice until clear and simmer covered with 1 1/2 cups water for 14 minutes; let steam off heat.',
+      'Whisk soy sauce and honey in a small bowl to form the glaze.',
+      'Sear salmon skin-side down in a lightly oiled skillet over medium-high heat for 4 minutes per side, brushing with glaze in the last 2 minutes.',
+      'Steam shelled edamame until bright green and shave cucumber into thin ribbons with a peeler.',
+      'Divide warm rice between bowls and top with glazed salmon, avocado slices, edamame, cucumber, and sesame seeds.',
+    ],
+  },
+  {
+    id: 'rec-shakshuka',
+    title: 'Cast-Iron Shakshuka & Feta',
+    description:
+      'Eggs softly poached in a smoky cumin and red pepper tomato sauce, finished with salty feta, fresh herbs, and toasted sourdough.',
+    mealType: 'breakfast',
+    baseServings: 4,
+    prepMinutes: 10,
+    cookMinutes: 25,
+    imageUrl: '/src/assets/images/recipe_shakshuka_1798573497418.jpg',
+    isFavorite: true,
+    createdAt: '2026-12-22',
+    ingredients: [
+      {id: 'sh-1', amount: 6, unit: 'piece', name: 'eggs', category: 'Dairy & Eggs'},
+      {id: 'sh-2', amount: 1, unit: 'can', name: 'crushed tomatoes', category: 'Pantry & Grains'},
+      {id: 'sh-3', amount: 1, unit: 'piece', name: 'red bell pepper', category: 'Produce'},
+      {id: 'sh-4', amount: 1, unit: 'piece', name: 'yellow onion', category: 'Produce'},
+      {id: 'sh-5', amount: 3, unit: 'clove', name: 'garlic', category: 'Produce'},
+      {id: 'sh-6', amount: 2, unit: 'tbsp', name: 'olive oil', category: 'Pantry & Grains'},
+      {id: 'sh-7', amount: 3, unit: 'oz', name: 'feta cheese', category: 'Dairy & Eggs'},
+      {id: 'sh-8', amount: 4, unit: 'slice', name: 'sourdough bread', category: 'Bakery & Deli'},
+      {id: 'sh-9', amount: 1, unit: 'tsp', name: 'smoked paprika', category: 'Herbs & Spices'},
+      {id: 'sh-10', amount: 0.5, unit: 'bunch', name: 'fresh parsley', category: 'Herbs & Spices'},
+    ],
+    instructions: [
+      'Warm olive oil in a cast-iron skillet over medium heat. Soften diced onion and red bell pepper for 6 minutes.',
+      'Stir in minced garlic and smoked paprika until fragrant, about 1 minute.',
+      'Pour in crushed tomatoes and simmer gently for 10 minutes until slightly thickened.',
+      'Make 6 shallow wells in the sauce, crack an egg into each, cover, and cook 5–7 minutes until whites set.',
+      'Top with crumbled feta and chopped parsley. Serve straight from the skillet with toasted sourdough.',
+    ],
+  },
+  {
+    id: 'rec-overnight-oats',
+    title: 'Berry Almond Overnight Oats',
+    description:
+      'Make-ahead creamy rolled oats soaked with chia seeds, Greek yogurt, fresh berries, and toasted sliced almonds.',
+    mealType: 'breakfast',
+    baseServings: 2,
+    prepMinutes: 10,
+    cookMinutes: 0,
+    imageUrl: '/src/assets/images/recipe_overnight_oats_1798573497826.jpg',
+    isFavorite: false,
+    createdAt: '2026-12-23',
+    ingredients: [
+      {id: 'oo-1', amount: 1, unit: 'cup', name: 'rolled oats', category: 'Pantry & Grains'},
+      {id: 'oo-2', amount: 1, unit: 'cup', name: 'milk', category: 'Dairy & Eggs'},
+      {id: 'oo-3', amount: 0.5, unit: 'cup', name: 'Greek yogurt', category: 'Dairy & Eggs'},
+      {id: 'oo-4', amount: 2, unit: 'tbsp', name: 'chia seeds', category: 'Pantry & Grains'},
+      {id: 'oo-5', amount: 1, unit: 'cup', name: 'mixed berries', category: 'Produce'},
+      {id: 'oo-6', amount: 2, unit: 'tbsp', name: 'sliced almonds', category: 'Pantry & Grains'},
+      {id: 'oo-7', amount: 1, unit: 'tbsp', name: 'honey', category: 'Pantry & Grains'},
+    ],
+    instructions: [
+      'Stir rolled oats, chia seeds, milk, Greek yogurt, and honey together in a mixing bowl.',
+      'Divide evenly between two glass jars and seal tightly.',
+      'Refrigerate overnight (or at least 4 hours) until thick and creamy.',
+      'Layer fresh berries and toasted sliced almonds on top just before serving.',
+    ],
+  },
+  {
+    id: 'rec-med-bowl',
+    title: 'Mediterranean Chickpea Quinoa Bowl',
+    description:
+      'Fluffy lemon quinoa paired with crispy spiced chickpeas, crisp cucumber, cherry tomatoes, kalamata olives, and creamy hummus.',
+    mealType: 'lunch',
+    baseServings: 4,
+    prepMinutes: 15,
+    cookMinutes: 20,
+    imageUrl: '/src/assets/images/recipe_mediterranean_bowl_1798573497215.jpg',
+    isFavorite: true,
+    createdAt: '2026-12-24',
+    ingredients: [
+      {id: 'mb-1', amount: 1, unit: 'cup', name: 'quinoa', category: 'Pantry & Grains'},
+      {id: 'mb-2', amount: 1, unit: 'can', name: 'chickpeas', category: 'Pantry & Grains'},
+      {id: 'mb-3', amount: 1, unit: 'piece', name: 'cucumber', category: 'Produce'},
+      {id: 'mb-4', amount: 1, unit: 'cup', name: 'cherry tomatoes', category: 'Produce'},
+      {id: 'mb-5', amount: 0.5, unit: 'cup', name: 'hummus', category: 'Bakery & Deli'},
+      {id: 'mb-6', amount: 0.25, unit: 'cup', name: 'kalamata olives', category: 'Pantry & Grains'},
+      {id: 'mb-7', amount: 1, unit: 'piece', name: 'lemon', category: 'Produce'},
+      {id: 'mb-8', amount: 2, unit: 'tbsp', name: 'olive oil', category: 'Pantry & Grains'},
+      {id: 'mb-9', amount: 0.5, unit: 'bunch', name: 'fresh dill', category: 'Herbs & Spices'},
+    ],
+    instructions: [
+      'Cook rinsed quinoa in 2 cups salted water until tender, about 15 minutes; fluff and fold in lemon juice.',
+      'Pat chickpeas dry, toss with olive oil and salt, and roast at 400°F (205°C) for 20 minutes until crisp.',
+      'Dice cucumber and halve cherry tomatoes; roughly chop fresh dill.',
+      'Build meal-prep containers with quinoa, warm roasted chickpeas, veggies, olives, and a generous spoonful of hummus.',
+    ],
+  },
+  {
+    id: 'rec-tuscan-pasta',
+    title: 'Creamy Garlic Spinach Pasta',
+    description:
+      'Silky spaghetti folded with baby spinach, oil-packed sun-dried tomatoes, garlic cream sauce, and freshly shaved parmesan.',
+    mealType: 'lunch',
+    baseServings: 4,
+    prepMinutes: 10,
+    cookMinutes: 18,
+    imageUrl: '/src/assets/images/recipe_garlic_pasta_1798573495942.jpg',
+    isFavorite: false,
+    createdAt: '2026-12-25',
+    ingredients: [
+      {id: 'tp-1', amount: 12, unit: 'oz', name: 'spaghetti', category: 'Pantry & Grains'},
+      {id: 'tp-2', amount: 4, unit: 'cup', name: 'baby spinach', category: 'Produce'},
+      {id: 'tp-3', amount: 0.5, unit: 'cup', name: 'sun-dried tomatoes', category: 'Pantry & Grains'},
+      {id: 'tp-4', amount: 3, unit: 'clove', name: 'garlic', category: 'Produce'},
+      {id: 'tp-5', amount: 0.75, unit: 'cup', name: 'heavy cream', category: 'Dairy & Eggs'},
+      {id: 'tp-6', amount: 0.5, unit: 'cup', name: 'parmesan cheese', category: 'Dairy & Eggs'},
+      {id: 'tp-7', amount: 1, unit: 'tbsp', name: 'olive oil', category: 'Pantry & Grains'},
+    ],
+    instructions: [
+      'Boil spaghetti in generously salted water until al dente, reserving 1/2 cup starchy pasta water before draining.',
+      'Sauté sliced garlic and chopped sun-dried tomatoes in olive oil over medium heat for 2 minutes.',
+      'Lower heat, pour in heavy cream and baby spinach, stirring until wilted and silky.',
+      'Toss pasta directly in the skillet with parmesan and splashes of pasta water until glossy.',
+      'Finish with cracked black pepper and serve warm.',
+    ],
+  },
+];
+
+export function createSeedState(referenceDate: Date = new Date()): PlannerState {
+  const monday = getMondayIso(referenceDate);
+  return {
+    recipes: SEED_RECIPES,
+    plannedMeals: [
+      {id: 'pm-1', date: monday, mealType: 'breakfast', recipeId: 'rec-overnight-oats', servings: 2},
+      {id: 'pm-2', date: monday, mealType: 'lunch', recipeId: 'rec-med-bowl', servings: 4},
+      {id: 'pm-3', date: monday, mealType: 'dinner', recipeId: 'rec-lemon-chicken', servings: 4},
+      {id: 'pm-4', date: addDaysIso(monday, 1), mealType: 'breakfast', recipeId: 'rec-shakshuka', servings: 4},
+      {id: 'pm-5', date: addDaysIso(monday, 1), mealType: 'dinner', recipeId: 'rec-salmon-bowl', servings: 2},
+      {id: 'pm-6', date: addDaysIso(monday, 2), mealType: 'lunch', recipeId: 'rec-tuscan-pasta', servings: 4},
+      {id: 'pm-7', date: addDaysIso(monday, 3), mealType: 'breakfast', recipeId: 'rec-overnight-oats', servings: 2},
+      {id: 'pm-8', date: addDaysIso(monday, 3), mealType: 'dinner', recipeId: 'rec-lemon-chicken', servings: 4},
+      {id: 'pm-9', date: addDaysIso(monday, 4), mealType: 'lunch', recipeId: 'rec-med-bowl', servings: 2},
+    ],
+    customGroceryItems: [
+      {
+        id: 'cg-1',
+        name: 'Coffee beans',
+        amount: 1,
+        unit: 'bag',
+        category: 'Pantry & Grains',
+        checked: false,
+      },
+    ],
+    checkedGroceryKeys: ['garlic__unit:clove'],
+  };
+}
